@@ -46,9 +46,13 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
     {
-        policy.WithOrigins("http://localhost:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.WithOrigins(
+            "http://localhost:4200",
+            "https://blood-fl.shop",
+            "https://www.blood-fl.shop"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
     });
 });
 
